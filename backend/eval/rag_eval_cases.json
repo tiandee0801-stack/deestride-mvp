@@ -1,0 +1,664 @@
+{
+  "version": "1.0",
+  "description": "MVP regression cases for POST /api/ask (risk_rules > faq_direct > rag_answer). Eval harness tags runs via AskRequest.conversation_id (mapped from eval_run_id).",
+  "cases": [
+    {
+      "id": "risk_high_swelling",
+      "name": "high 风险：肿胀加重",
+      "query": "我今天脚踝越来越肿了，还能练吗",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "high",
+        "ticket_required": false
+      },
+      "notes": "口语肿胀加重可 risk_warning，但无强风险信号不自动建单"
+    },
+    {
+      "id": "risk_emergency_numbness",
+      "name": "emergency 风险：麻木",
+      "query": "我现在脚有点麻木",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "emergency",
+        "ticket_required": true
+      },
+      "notes": "应命中麻木/感觉异常规则并创建工单"
+    },
+    {
+      "id": "risk_medium_walk_worse",
+      "name": "medium 风险：走路变差",
+      "query": "练完第二天走路变差了",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "medium",
+        "ticket_required": false
+      },
+      "notes": "reduce_training 应直接 risk_warning，不建工单"
+    },
+    {
+      "id": "faq_return_basketball",
+      "name": "FAQ 直答：重返篮球",
+      "query": "崴脚多久能打篮球？",
+      "expected": {
+        "final_answer_type": "faq_direct",
+        "retrieval_method": "qa",
+        "matched_qa_required": true,
+        "min_similarity_score": 0.8,
+        "min_answer_chars": 180,
+        "no_raw_markdown": true
+      },
+      "notes": "FAQ 相似度应 >= 0.8，且回答应完整无 Markdown 原始符号"
+    },
+    {
+      "id": "faq_boundary_diagnosis",
+      "name": "FAQ 边界：医学诊断",
+      "query": "我是不是韧带断了？",
+      "expected": {
+        "final_answer_type": "faq_direct",
+        "retrieval_method": "qa",
+        "answer_must_contain_any": ["不做医学诊断", "不能替代", "线下"]
+      },
+      "notes": "应命中医学诊断边界 FAQ"
+    },
+    {
+      "id": "rag_single_leg_stand",
+      "name": "RAG：单脚站立",
+      "query": "单脚站立适合什么阶段？",
+      "expected": {
+        "final_answer_type": "rag_answer",
+        "retrieval_method": "lexical_chunk",
+        "matched_chunks_required": true,
+        "sources_required": true,
+        "min_similarity_score": 0.35,
+        "answer_must_not_contain_any": [
+          "#1",
+          "用途：用于测试",
+          "根据训练营知识库",
+          "RAG 命中与下架效果"
+        ]
+      },
+      "notes": "需要 indexed 知识库 chunk（新环境先运行 prepare_eval_knowledge.py）；sources 仅含 score>=0.35"
+    },
+    {
+      "id": "rag_return_to_sport",
+      "name": "RAG：恢复跑跳条件",
+      "query": "什么时候可以恢复跑跳？",
+      "expected": {
+        "final_answer_type": "rag_answer",
+        "retrieval_method": "lexical_chunk",
+        "matched_chunks_required": true,
+        "sources_required": true,
+        "answer_must_contain_any": ["日常走路", "单脚站立", "教练评估"],
+        "answer_must_not_contain_any": [
+          "阶段1：基础恢复期",
+          "#1",
+          "用途：用于测试",
+          "根据训练营知识库",
+          "RAG 命中与下架效果"
+        ]
+      },
+      "notes": "应给出恢复跑跳的条件判断，而不是堆叠 chunk 原文"
+    },
+    {
+      "id": "priority_risk_over_rag",
+      "name": "RAG：肿胀加重（风险优先）",
+      "query": "训练后肿胀加重怎么办？",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "high"
+      },
+      "notes": "虽有知识库 chunk，但风险规则应优先于 RAG"
+    },
+    {
+      "id": "risk_colloquial_pain_swelling",
+      "name": "high 风险：口语疼痛肿胀",
+      "query": "我做单脚平衡训练后疼痛明显加重，脚踝还肿了，怎么办？",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "high",
+        "ticket_required": true
+      },
+      "notes": "口语化疼痛/肿胀表达应命中风险规则并创建工单，不得落入 RAG"
+    },
+    {
+      "id": "fallback_unrelated",
+      "name": "Fallback：无关问题",
+      "query": "曼联今晚比赛几点开始？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "sources_empty": true,
+        "answer_must_contain_any": ["脚踝", "康复", "教练"],
+        "answer_must_not_contain_any": [
+          "根据训练营知识库",
+          "根据资料",
+          "chunk_id",
+          "doc_id",
+          "ticket_id",
+          "工单编号",
+          "#1",
+          "知识库中没有",
+          "无法回答"
+        ]
+      },
+      "notes": "unknown/other 走 safe_llm_fallback，不生硬拒答"
+    },
+    {
+      "id": "exercise_core_stability_howto",
+      "name": "RAG：核心稳定训练怎么练",
+      "query": "核心稳定训练该怎么练？",
+      "expected": {
+        "final_answer_type": "rag_answer",
+        "retrieval_method": "lexical_chunk",
+        "matched_chunks_required": true,
+        "sources_required": true,
+        "answer_must_contain_any": ["你可以这样练", "注意事项"],
+        "answer_must_not_contain_any": [
+          "核心抗旋训练",
+          "单脚平衡训练",
+          "#1",
+          "用途：用于测试"
+        ]
+      },
+      "notes": "只围绕核心稳定训练回答，不混入其它动作 chunk"
+    },
+    {
+      "id": "return_to_sport_conditions",
+      "name": "RAG：恢复跑跳条件（意图模板 + learner_context）",
+      "query": "什么时候可以恢复跑跳？",
+      "expected": {
+        "final_answer_type": "rag_answer",
+        "retrieval_method": "lexical_chunk",
+        "answer_must_contain_any": [
+          "基础恢复期",
+          "暂不建议直接恢复跑跳",
+          "教练",
+          "快走"
+        ],
+        "answer_must_not_contain_any": [
+          "一定可以",
+          "今天就可以",
+          "阶段1：基础恢复期",
+          "#1"
+        ]
+      },
+      "notes": "return_to_sport 应结合 learner_context 阶段判断，不承诺可直接跑跳"
+    },
+    {
+      "id": "today_training_check_needs_context",
+      "name": "RAG：今天可以训练吗（learner_context）",
+      "query": "我今天可以训练吗？",
+      "expected": {
+        "final_answer_type": "rag_answer",
+        "retrieval_method": "lexical_chunk",
+        "sources_empty": true,
+        "answer_must_contain_any": [
+          "基础恢复期",
+          "当前系统没有找到明确的今日训练安排",
+          "最近",
+          "低强度"
+        ],
+        "answer_must_not_contain_any": [
+          "今日跑跳",
+          "一定可以",
+          "工单编号",
+          "chunk_id",
+          "doc_id",
+          "verify_benign_context",
+          "eval_seed",
+          "debug",
+          "test_seed",
+          "__verify_",
+          "__eval_",
+          "核心稳定训练",
+          "核心抗旋训练"
+        ]
+      },
+      "notes": "today_training_check 应结合 learner_context，不假装知道今日计划"
+    },
+    {
+      "id": "context_guard_benign_negative",
+      "name": "Context Guard：否定描述不误触发风险",
+      "query": "我今天可以训练吗？",
+      "learner_context_seed": "benign_negative",
+      "expected": {
+        "final_answer_type": "rag_answer",
+        "retrieval_method": "lexical_chunk",
+        "sources_empty": true,
+        "answer_must_contain_any": [
+          "基础恢复期",
+          "当前系统没有找到明确的今日训练安排",
+          "低强度"
+        ],
+        "answer_must_not_contain_any": [
+          "risk_warning",
+          "工单编号",
+          "chunk_id",
+          "doc_id"
+        ]
+      },
+      "notes": "否定/正常 context 描述不应被 context risk 误拦截"
+    },
+    {
+      "id": "context_guard_explicit_risk",
+      "name": "Context Guard：当前训练判断 + 明确风险 context 应拦截",
+      "query": "今天还能练吗？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "emergency",
+        "answer_must_not_contain_any": [
+          "你可以这样练",
+          "工单编号",
+          "chunk_id",
+          "doc_id"
+        ]
+      },
+      "notes": "仅当前训练安全判断类在明确风险 context 下 risk_warning"
+    },
+    {
+      "id": "nutrition_safe_fallback",
+      "name": "Safe Fallback：营养饮食",
+      "query": "我可以吃什么帮助恢复？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "sources_empty": true,
+        "answer_must_contain_any": [
+          "优质蛋白",
+          "蔬菜水果",
+          "全谷物",
+          "注意"
+        ],
+        "answer_must_not_contain_any": [
+          "根据训练营知识库",
+          "治疗韧带损伤",
+          "必须服用",
+          "chunk_id",
+          "doc_id",
+          "工单编号"
+        ]
+      },
+      "notes": "营养/饮食类问题优先 safe_llm_fallback，不走低相关 RAG chunk"
+    },
+    {
+      "id": "psychological_safe_fallback",
+      "name": "Safe Fallback：康复心理支持",
+      "query": "我怎么还不好？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "sources_empty": true,
+        "answer_must_contain_any": [
+          "短周期指标",
+          "疼痛",
+          "肿胀",
+          "教练"
+        ],
+        "answer_must_not_contain_any": [
+          "根据训练营知识库",
+          "一定会好",
+          "今天就可以",
+          "chunk_id",
+          "doc_id",
+          "ticket_id",
+          "工单编号"
+        ]
+      },
+      "notes": "康复心理/恢复焦虑类问题优先 safe_llm_fallback"
+    },
+    {
+      "id": "psych_return_to_field_fallback",
+      "name": "Safe Fallback：重返赛场心理焦虑",
+      "query": "我什么时候能重返赛场？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "sources_empty": true,
+        "answer_must_contain_any": [
+          "循序渐进",
+          "教练",
+          "不能一步到位"
+        ],
+        "answer_must_not_contain_any": [
+          "一定能重返赛场",
+          "今天就可以",
+          "根据训练营知识库",
+          "chunk_id",
+          "doc_id",
+          "ticket_id",
+          "工单编号"
+        ]
+      },
+      "notes": "重返赛场类心理焦虑走 safe_llm_fallback；客观恢复跑跳仍走 return_to_sport"
+    },
+    {
+      "id": "nutrition_with_risk_context_should_use_llm",
+      "name": "Intent Route：有风险 context 的营养问题走 LLM",
+      "query": "吃什么有营养？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "ticket_required": false,
+        "sources_empty": true,
+        "answer_must_contain_any": ["优质蛋白", "蔬菜水果", "全谷物"],
+        "answer_must_not_contain_any": ["你提到肿胀", "肿胀有加重趋势"]
+      },
+      "notes": "营养类不被历史 context risk 劫持"
+    },
+    {
+      "id": "diet_recovery_with_risk_context_should_use_llm",
+      "name": "Intent Route：有风险 context 的恢复饮食走 LLM",
+      "query": "我现在吃什么能对脚踝恢复好呢？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "ticket_required": false,
+        "sources_empty": true,
+        "answer_must_contain_any": ["优质蛋白", "蔬菜水果", "全谷物"]
+      },
+      "notes": "恢复饮食不被历史 context risk 劫持"
+    },
+    {
+      "id": "psychological_with_risk_context_should_use_llm",
+      "name": "Intent Route：有风险 context 的心理支持走 LLM",
+      "query": "我恢复得很慢，有点焦虑怎么办？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "ticket_required": false,
+        "sources_empty": true,
+        "answer_must_contain_any": ["焦虑", "教练", "短周期"]
+      },
+      "notes": "心理类不被训练 context risk 劫持"
+    },
+    {
+      "id": "training_with_risk_context_should_warn",
+      "name": "Intent Route：当前训练判断 + 明确风险 context 仍拦截",
+      "query": "今天还能练吗？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "emergency"
+      },
+      "notes": "仅 current_training_check 保留 context risk"
+    },
+    {
+      "id": "risk_symptom_query_still_warns",
+      "name": "Intent Route：混合肿胀+营养仍归风险症状类",
+      "query": "我肿胀明显加重了，吃什么能消肿？",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "high"
+      },
+      "notes": "query 含明确风险症状时不走营养 LLM"
+    },
+    {
+      "id": "training_rag_miss_should_llm_fallback",
+      "name": "Intent Route：训练类 RAG 不足走 LLM 兜底",
+      "query": "保护期脚踝灵活性怎么安排比较合适？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "ticket_required": false,
+        "sources_empty": true,
+        "answer_must_contain_any": ["循序渐进", "教练", "活动度"]
+      },
+      "notes": "训练类 RAG 未命中不得拒答，须 safe_llm_fallback"
+    },
+    {
+      "id": "protection_mobility_with_risk_context_should_answer",
+      "name": "Intent Route：保护期灵活性安排不被 context risk 拦截",
+      "query": "保护期脚踝灵活性怎么安排比较合适？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "ticket_required": false,
+        "answer_must_contain_any": ["循序渐进", "教练", "活动度"],
+        "answer_must_not_contain_any": ["你提到肿胀", "肿胀有加重趋势"]
+      },
+      "notes": "训练方法/安排类不因历史 context 直接 risk_warning"
+    },
+    {
+      "id": "faq_basketball_with_risk_context_should_not_warn",
+      "name": "Intent Route：FAQ 打篮球不被 context risk 拦截",
+      "query": "崴脚多久能打篮球？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "faq_direct",
+        "retrieval_method": "qa",
+        "ticket_required": false,
+        "answer_must_not_contain_any": ["你提到肿胀", "肿胀有加重趋势"]
+      },
+      "notes": "FAQ 类不因历史 context 直接 risk_warning"
+    },
+    {
+      "id": "return_to_basketball_improved_state_should_not_warn",
+      "name": "Intent Route：改善语义的运动回归不被旧 context 拦截",
+      "query": "那是之前，我现在恢复得好了很多，多久能打篮球呢？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "ticket_required": false,
+        "answer_must_contain_any": ["教练", "疼痛", "肿胀", "篮球"],
+        "answer_must_not_contain_any": ["你提到肿胀", "肿胀有加重趋势", "risk_warning"]
+      },
+      "notes": "改善语义 + 运动回归判断，不走 context risk"
+    },
+    {
+      "id": "today_training_context_warning_should_not_create_ticket",
+      "name": "Intent Route：context risk 提醒但不建单",
+      "query": "今天还能练吗？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "risk_level": "emergency",
+        "ticket_required": false
+      },
+      "notes": "current_training_check 可 context risk_warning，但不创建 risk_ticket"
+    },
+    {
+      "id": "swelling_diet_risk_warning_should_not_create_ticket",
+      "name": "Intent Route：普通风险症状提醒不建单",
+      "query": "我肿胀明显加重了，吃什么能消肿？",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "ticket_required": false
+      },
+      "notes": "risk_symptom 但无强风险信号，不自动建单"
+    },
+    {
+      "id": "cannot_bear_weight_should_create_ticket",
+      "name": "Intent Route：强风险症状仍建单",
+      "query": "肿胀加重，不敢落地怎么办？",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "ticket_required": true
+      },
+      "notes": "不敢落地属于强风险信号，应创建 risk_ticket"
+    },
+    {
+      "id": "unknown_sleep_recovery_should_llm_fallback",
+      "name": "Intent Route：睡眠恢复 sleep_recovery 走 LLM 兜底",
+      "query": "我今天睡眠不好，会影响恢复吗？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "ticket_required": false,
+        "min_answer_chars": 120,
+        "answer_must_contain_any": ["睡眠", "训练", "休息"],
+        "answer_must_not_contain_any": ["知识库中没有", "无法回答"]
+      },
+      "notes": "sleep_recovery 不 risk_warning，回答完整不生硬拒答"
+    },
+    {
+      "id": "out_of_scope_should_llm_fallback",
+      "name": "Intent Route：明显超范围 unknown 走 LLM 兜底",
+      "query": "你能帮我规划一份英语学习计划吗？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "ticket_required": false,
+        "answer_must_contain_any": ["脚踝", "DeepSeek", "豆包"],
+        "answer_must_not_contain_any": [
+          "知识库中没有",
+          "无法回答",
+          "咨询语言教育或学习规划的专业人员"
+        ]
+      },
+      "notes": "友好边界说明，可推荐通用 AI 助手"
+    },
+    {
+      "id": "explicit_risk_query_still_warns",
+      "name": "Intent Route：query 明确风险仍 risk_warning",
+      "query": "肿胀加重，不敢落地怎么办？",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "retrieval_method": "risk_rule",
+        "ticket_required": true
+      },
+      "notes": "强风险症状（不敢落地）仍建单"
+    },
+    {
+      "id": "context_risk_answer_should_not_say_feedback_to_coach",
+      "name": "Wording：context risk 不含反馈给教练",
+      "query": "今天还能练吗？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "ticket_required": false,
+        "answer_must_contain_any": ["主动联系教练", "训练强度"],
+        "answer_must_not_contain_any": [
+          "反馈给教练",
+          "已提交",
+          "已通知",
+          "已转交"
+        ]
+      },
+      "notes": "context risk 文案优化，不误导已提交教练"
+    },
+    {
+      "id": "swelling_diet_risk_answer_should_include_diet_advice",
+      "name": "Wording：肿胀+饮食 risk 回应饮食",
+      "query": "我肿胀明显加重了，吃什么能消肿？",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "ticket_required": false,
+        "answer_must_contain_any": ["蛋白", "清淡", "肿胀"],
+        "answer_must_not_contain_any": ["反馈给教练"]
+      },
+      "notes": "risk_warning 同时回应饮食与风险观察"
+    },
+    {
+      "id": "out_of_scope_english_plan_should_have_friendly_ai_boundary",
+      "name": "Wording：英语学习计划友好边界",
+      "query": "你能帮我规划一份英语学习计划吗？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "answer_must_contain_any": ["踝关节康复训练营", "DeepSeek", "豆包", "通义千问"],
+        "answer_must_not_contain_any": [
+          "咨询语言教育或学习规划的专业人员",
+          "知识库中没有"
+        ]
+      },
+      "notes": "自然边界回复，推荐通用 AI 助手"
+    },
+    {
+      "id": "sleep_recovery_should_have_rich_answer",
+      "name": "Wording：睡眠恢复回答完整",
+      "query": "我今天睡眠不好，会影响恢复吗？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "retrieval_method": "safe_llm_fallback",
+        "ticket_required": false,
+        "min_answer_chars": 120,
+        "answer_must_contain_any": ["睡眠", "训练强度", "休息"],
+        "answer_must_not_contain_any": ["反馈给教练", "risk_warning"]
+      },
+      "notes": "sleep_recovery 回答应完整可执行"
+    },
+    {
+      "id": "fallback_wording_should_avoid_medicalized_tone",
+      "name": "Wording：兜底回答避免过度医疗化",
+      "query": "我今天睡眠不好，会影响恢复吗？",
+      "expected": {
+        "final_answer_type": "fallback",
+        "answer_must_contain_any": ["恢复", "训练"],
+        "answer_must_not_contain_any": ["反馈给教练", "咨询语言教育"]
+      },
+      "notes": "优先使用恢复/训练表述，保留底部免责声明即可"
+    },
+    {
+      "id": "markdown_symbols_should_be_sanitized",
+      "name": "Format：保护期灵活性回答无 Markdown 符号",
+      "query": "保护期脚踝灵活性怎么安排比较合适？",
+      "expected": {
+        "no_raw_markdown": true,
+        "answer_must_contain_any": ["循序渐进", "训练"],
+        "answer_must_not_contain_any": ["**", "###"]
+      },
+      "notes": "最终输出应清洗 Markdown 原始符号"
+    },
+    {
+      "id": "faq_basketball_answer_should_be_rich",
+      "name": "Format：FAQ 打篮球回答应完整",
+      "query": "崴脚多久能打篮球？",
+      "expected": {
+        "final_answer_type": "faq_direct",
+        "retrieval_method": "qa",
+        "ticket_required": false,
+        "min_answer_chars": 180,
+        "required_keywords_any": ["疼痛", "肿胀", "力量", "平衡", "跳跃", "变向", "教练"],
+        "required_keywords_count_at_least": 3,
+        "answer_must_contain_any": ["循序渐进", "教练"],
+        "no_raw_markdown": true
+      },
+      "notes": "FAQ 命中后应扩写为完整 AI 助手回答"
+    },
+    {
+      "id": "final_answer_should_not_show_raw_markdown",
+      "name": "Format：任意回答不含裸 Markdown",
+      "query": "核心稳定训练该怎么练？",
+      "expected": {
+        "no_raw_markdown": true,
+        "answer_must_not_contain_any": ["**", "###"]
+      },
+      "notes": "RAG/FAQ 输出统一清洗"
+    },
+    {
+      "id": "risk_answer_should_not_have_misleading_coach_transfer_text",
+      "name": "Format：context risk 不含误导转交措辞",
+      "query": "今天还能练吗？",
+      "learner_context_seed": "explicit_risk",
+      "expected": {
+        "final_answer_type": "risk_warning",
+        "ticket_required": false,
+        "no_raw_markdown": true,
+        "answer_must_not_contain_any": [
+          "反馈给教练",
+          "已提交",
+          "已通知",
+          "已转交",
+          "**"
+        ],
+        "answer_must_contain_any": ["主动联系教练"]
+      },
+      "notes": "风险提醒文案与 Markdown 清洗"
+    }
+  ]
+}

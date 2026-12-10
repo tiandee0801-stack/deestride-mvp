@@ -1,0 +1,3 @@
+# Native project resource images are required to build the preview.
+!android/app/src/main/res/**/*.png
+!ios/App/App/Assets.xcassets/**/*.png

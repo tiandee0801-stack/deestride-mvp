@@ -1,0 +1,87 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+
+# Frontend backups
+frontend_backup_*/
+*.tar.gz
+
+# UI references and screenshots
+ui-references/
+ui-references
+ui_checkpoint_*/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+!docs/demo/preview.jpg
+
+# Keep training media local. The recorded walkthrough uses synthetic fixtures.
+*.mp4
+*.mov
+*.webm
+!docs/demo/deestride-mvp.mp4
+
+# Local checkpoint drafts: add integration checkpoints manually (do not ignore all *.md)
+
+# Old local checkpoints
+checkpoint_1_*.md
+
+backend/.venv/
+
+backend/.env
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# SQLite (keep backend/data/.gitkeep)
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/*.bak*
+backend/data/*.sqlite*
+backend/data/private_training_media/
+*.safetensors
+*.pth
+
+# Native signing credentials
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+
+# Eval harness output (regenerated locally)
+backend/eval/eval_results.json
+backend/eval/eval_results_*.json
+
+# Local process reports and audits (legacy .output docs may remain tracked)
+.output/
+
+# pytest
+.pytest_cache/

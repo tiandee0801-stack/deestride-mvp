@@ -1,0 +1,1917 @@
+/* ========================================
+   运动脚踝重返训练营系统 - 全局样式
+   基于 references/DESIGN.md 设计规范
+   Theme: Warm Canvas, Restrained Focus
+   ======================================== */
+
+/* ----------------------------------------
+   1. CSS 变量 / Design Tokens
+   ---------------------------------------- */
+:root {
+  /* Colors - Base Palette */
+  --color-canvas-sand: #e4dfd9;
+  --color-white-cloud: #ffffff;
+  --color-midnight-ink: #000000;
+  --color-slate-gray: #737373;
+  --color-dark-onyx: #050505;
+  --color-ash-mist: #c7c7c7;
+  --color-charcoal-tone: #4b4b4b;
+  --color-deep-plum: #171717;
+  --color-amber-pop: #ffc42c;
+
+  /* 阶段色 (Stage Colors) */
+  --color-stage-protect: #D97706;
+  --color-stage-protect-bg: #FEF3C7;
+  --color-stage-recover: #0EA5A0;
+  --color-stage-recover-bg: #E6F7F6;
+  --color-stage-strengthen: #2563EB;
+  --color-stage-strengthen-bg: #DBEAFE;
+  --color-stage-return: #16A34A;
+  --color-stage-return-bg: #DCFCE7;
+
+  /* 风险色 (Risk Colors) */
+  --color-risk-high: #DC2626;
+  --color-risk-high-bg: #FEE2E2;
+  --color-risk-medium: #D97706;
+  --color-risk-medium-bg: #FEF3C7;
+  --color-risk-low: #6B7280;
+  --color-risk-low-bg: #F3F4F6;
+
+  /* Semantic Colors */
+  --color-text-primary: var(--color-midnight-ink);
+  --color-text-secondary: var(--color-slate-gray);
+  --color-text-heading: var(--color-dark-onyx);
+  --color-text-muted: var(--color-charcoal-tone);
+  --color-text-placeholder: #9CA3AF;
+  --color-text-disabled: #D1D5DB;
+  --color-border: var(--color-midnight-ink);
+  --color-border-subtle: var(--color-ash-mist);
+
+  /* Background Colors */
+  --color-bg-page: var(--color-canvas-sand);
+  --color-bg-card: var(--color-white-cloud);
+  --color-bg-elevated: var(--color-white-cloud);
+  --color-bg-subtle: var(--color-ash-mist);
+  --color-bg-interactive: var(--color-deep-plum);
+
+  /* Functional Colors */
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-error: #DC2626;
+  --color-info: #2563EB;
+
+  /* Typography - Font Families */
+  --font-rules-font: 'Playfair Display', 'Rules Font', ui-serif, Georgia, serif;
+  --font-ui-sans-serif: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography - Scale */
+  --text-caption: 14px;
+  --leading-caption: 1.2;
+  --tracking-caption: -0.28px;
+  --text-body: 16px;
+  --leading-body: 1.4;
+  --tracking-body: -0.32px;
+  --text-subheading: 19px;
+  --leading-subheading: 1.4;
+  --tracking-subheading: -0.38px;
+  --text-heading-sm: 23px;
+  --leading-heading-sm: 1.4;
+  --tracking-heading-sm: -0.46px;
+  --text-heading: 28px;
+  --leading-heading: 1.1;
+  --tracking-heading: -0.56px;
+  --text-display: 69px;
+  --leading-display: 1.1;
+  --tracking-display: -1.38px;
+
+  /* Typography - Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* Spacing */
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-22: 22px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-54: 54px;
+  --spacing-58: 58px;
+  --spacing-72: 72px;
+  --spacing-74: 74px;
+  --spacing-100: 100px;
+  --spacing-122: 122px;
+
+  /* Layout */
+  --page-max-width: 1200px;
+  --section-gap: 24px;
+  --card-padding: 32px;
+  --element-gap: 8px;
+
+  /* Border Radius */
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-2xl-2: 20px;
+  --radius-full: 9999px;
+
+  /* Named Radii */
+  --radius-tags: 9999px;
+  --radius-cards: 20px;
+  --radius-inputs: 8px;
+  --radius-buttons: 12px;
+
+  /* Shadows */
+  --shadow-xl: rgba(0, 0, 0, 0.07) 0px 6px 27px 0px;
+  --shadow-sm: rgba(0, 0, 0, 0.05) 0px 2px 8px 0px;
+  --shadow-md: rgba(0, 0, 0, 0.06) 0px 4px 16px 0px;
+
+  /* Surfaces */
+  --surface-canvas-sand: #e4dfd9;
+  --surface-white-cloud: #ffffff;
+  --surface-ash-mist: #c7c7c7;
+  --surface-deep-plum: #171717;
+}
+
+/* ----------------------------------------
+   2. 重置样式
+   ---------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-ui-sans-serif);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  min-height: 100vh;
+  letter-spacing: var(--tracking-body);
+}
+
+a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+a:hover {
+  opacity: 0.88;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ----------------------------------------
+   3. 字体层级
+   ---------------------------------------- */
+h1, .text-display {
+  font-family: var(--font-rules-font);
+  font-size: var(--text-display);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text-heading);
+}
+
+h2, .text-heading {
+  font-family: var(--font-rules-font);
+  font-size: var(--text-heading);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-text-heading);
+}
+
+h3, .text-heading-sm {
+  font-family: var(--font-ui-sans-serif);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-heading-sm);
+  letter-spacing: var(--tracking-heading-sm);
+  color: var(--color-text-heading);
+}
+
+h4, .text-subheading {
+  font-family: var(--font-ui-sans-serif);
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-subheading);
+  letter-spacing: var(--tracking-subheading);
+  color: var(--color-text-primary);
+}
+
+p, .text-body {
+  font-family: var(--font-ui-sans-serif);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  color: var(--color-text-primary);
+}
+
+.text-caption {
+  font-family: var(--font-ui-sans-serif);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--color-text-secondary);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* ----------------------------------------
+   4. 按钮样式
+   ---------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-10) var(--spacing-18);
+  font-family: var(--font-ui-sans-serif);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-buttons);
+  transition: all 0.2s ease;
+  min-height: 44px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--color-deep-plum);
+  color: var(--color-white-cloud);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+.btn-primary:disabled {
+  background-color: var(--color-text-disabled);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.96);
+  color: rgba(5, 5, 5, 0.72);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-white-cloud);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  padding: var(--spacing-10) var(--spacing-18);
+  border-radius: var(--radius-lg);
+}
+
+.btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-text {
+  color: var(--color-text-primary);
+  padding: var(--spacing-8);
+  min-height: auto;
+}
+
+.btn-text:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-danger {
+  background-color: var(--color-error);
+  color: var(--color-white-cloud);
+}
+
+.btn-danger:hover {
+  opacity: 0.9;
+}
+
+.btn-lg {
+  padding: var(--spacing-14) var(--spacing-24);
+  font-size: var(--text-subheading);
+  min-height: 52px;
+}
+
+.btn-sm {
+  padding: var(--spacing-8) var(--spacing-12);
+  font-size: var(--text-caption);
+  min-height: 36px;
+}
+
+/* ----------------------------------------
+   5. 表单样式
+   ---------------------------------------- */
+.form-group {
+  margin-bottom: var(--spacing-16);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--spacing-8);
+  font-family: var(--font-ui-sans-serif);
+  font-size: var(--text-body);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: var(--spacing-12);
+  font-family: var(--font-ui-sans-serif);
+  font-size: var(--text-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-inputs);
+  transition: all 0.2s ease;
+  min-height: 44px;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--color-midnight-ink);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-error {
+  margin-top: var(--spacing-8);
+  font-size: var(--text-caption);
+  color: var(--color-error);
+}
+
+.form-hint {
+  margin-top: var(--spacing-8);
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+/* ----------------------------------------
+   6. 卡片样式
+   ---------------------------------------- */
+.card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-cards);
+  box-shadow: var(--shadow-xl);
+  padding: var(--card-padding);
+}
+
+.card-sm {
+  padding: var(--spacing-24);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-16);
+}
+
+.card-title {
+  font-family: var(--font-ui-sans-serif);
+  font-size: var(--text-heading-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-heading);
+}
+
+/* ----------------------------------------
+   7. 布局
+   ---------------------------------------- */
+.container {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+.container-wide {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+}
+
+.page {
+  min-height: 100vh;
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.page-coach {
+  min-height: 100vh;
+  padding-left: 240px;
+}
+
+@media (max-width: 1024px) {
+  .page-coach {
+    padding-left: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-coach {
+    padding-left: 0;
+    padding-top: 56px;
+  }
+}
+
+/* ----------------------------------------
+   8. Flex/Grid 工具类
+   ---------------------------------------- */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-xs {
+  gap: var(--spacing-8);
+}
+
+.gap-sm {
+  gap: var(--spacing-12);
+}
+
+.gap-md {
+  gap: var(--spacing-16);
+}
+
+.gap-lg {
+  gap: var(--spacing-24);
+}
+
+.gap-xl {
+  gap: var(--spacing-32);
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 768px) {
+  .grid-cols-2,
+  .grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----------------------------------------
+   9. 间距工具类
+   ---------------------------------------- */
+.mt-sm { margin-top: var(--spacing-12); }
+.mt-md { margin-top: var(--spacing-16); }
+.mt-lg { margin-top: var(--spacing-24); }
+.mt-xl { margin-top: var(--spacing-32); }
+.mb-sm { margin-bottom: var(--spacing-12); }
+.mb-md { margin-bottom: var(--spacing-16); }
+.mb-lg { margin-bottom: var(--spacing-24); }
+.mb-xl { margin-bottom: var(--spacing-32); }
+
+.p-sm { padding: var(--spacing-12); }
+.p-md { padding: var(--spacing-16); }
+.p-lg { padding: var(--spacing-24); }
+.p-xl { padding: var(--spacing-32); }
+
+/* ----------------------------------------
+   10. 动画
+   ---------------------------------------- */
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-border-subtle) 0px,
+    rgba(199, 199, 199, 0.5) 40px,
+    var(--color-border-subtle) 80px
+  );
+  background-size: 200px 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: var(--radius-lg);
+}
+
+/* ----------------------------------------
+   11. 响应式断点
+   ---------------------------------------- */
+/* sm: < 640px (手机竖屏) */
+/* md: 640px - 1024px (平板/手机横屏) */
+/* lg: 1024px - 1280px (小桌面) */
+/* xl: >= 1280px (大桌面) */
+
+@media (max-width: 640px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 641px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* ========================================
+   12. v1.1 Brand Uplift — Warm Camp × Glass Discipline
+   - 仅追加，不删除/不重命名既有 token
+   - 所有新增主色/玻璃/阴影/渐变都统一写入 CSS variables
+   ======================================== */
+:root {
+  /* 修复 v1.1 既有但未定义的 token（DashboardView.vue 等引用过） */
+  --spacing-20: 20px;
+  --spacing-48: 48px;
+  --text-body-lg: 18px;
+
+  /* 中文主标题字体栈：优先系统中文，保证可读性，不引入网络字体 */
+  --font-cn-display: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Microsoft YaHei", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+
+  /* Easing tokens */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Brand gradient surfaces (only used on hero / stage banner / CTA hover) */
+  --gradient-camp-warm: radial-gradient(
+    120% 90% at 18% 8%,
+    #fff3d6 0%,
+    #fbe5c0 24%,
+    #efd4ad 48%,
+    #d9bf94 76%,
+    #c7a87a 100%
+  );
+  --gradient-camp-warm-soft: radial-gradient(
+    120% 90% at 18% 8%,
+    rgba(255, 243, 214, 0.92) 0%,
+    rgba(251, 229, 192, 0.78) 35%,
+    rgba(228, 223, 217, 0.5) 100%
+  );
+  --gradient-stage-protect: linear-gradient(135deg, #fef3c7 0%, #fcd9a0 100%);
+  --gradient-stage-recover: linear-gradient(135deg, #e6f7f6 0%, #b8e6e2 100%);
+  --gradient-stage-strengthen: linear-gradient(135deg, #dbeafe 0%, #bfd8fb 100%);
+  --gradient-stage-return: linear-gradient(135deg, #dcfce7 0%, #b8e6c1 100%);
+
+  /* Glass surface tokens */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-bg-tint: rgba(255, 252, 245, 0.58);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+  --glass-border-soft: 1px solid rgba(23, 23, 23, 0.06);
+  --glass-blur: blur(14px) saturate(140%);
+  --glass-shadow: 0 10px 30px -12px rgba(23, 23, 23, 0.18);
+  --glass-shadow-lg: 0 24px 60px -20px rgba(23, 23, 23, 0.28);
+
+  /* Ambient warm halo（下阶段铺到 UserLayout 用，先在此声明） */
+  --ambient-warm-tint: rgba(255, 196, 44, 0.06);
+  --ambient-shadow: rgba(23, 23, 23, 0.08);
+}
+
+/* ---------- 关键帧 ---------- */
+@keyframes camp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes camp-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes camp-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.32);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(217, 119, 6, 0);
+  }
+}
+@keyframes camp-shimmer {
+  from {
+    background-position: -120% 0;
+  }
+  to {
+    background-position: 220% 0;
+  }
+}
+
+/* ---------- 入场动效工具类（stagger） ---------- */
+.camp-enter {
+  animation: camp-fade-up 0.42s var(--ease-out-soft) both;
+}
+.camp-enter-delay-1 {
+  animation-delay: 60ms;
+}
+.camp-enter-delay-2 {
+  animation-delay: 120ms;
+}
+.camp-enter-delay-3 {
+  animation-delay: 180ms;
+}
+.camp-enter-delay-4 {
+  animation-delay: 240ms;
+}
+.camp-fade-in {
+  animation: camp-fade-in 0.4s var(--ease-out-soft) both;
+}
+
+/* ---------- 玻璃工具类 ---------- */
+.camp-glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-cards);
+}
+.camp-glass-strong {
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow-lg);
+}
+.camp-glass-tint {
+  background: var(--glass-bg-tint);
+}
+
+/* ---------- Hover lift（卡片轻浮） ---------- */
+.camp-lift {
+  transition: transform 0.22s var(--ease-out-soft),
+    box-shadow 0.22s var(--ease-out-soft);
+}
+.camp-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 装饰大字（仅英文 / 阶段名用） ---------- */
+.camp-serif-display {
+  font-family: var(--font-rules-font);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--color-text-heading);
+}
+
+/* ---------- 数字 tabular 对齐 ---------- */
+.camp-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- prefers-reduced-motion：关闭非必要动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .camp-enter,
+  .camp-enter-delay-1,
+  .camp-enter-delay-2,
+  .camp-enter-delay-3,
+  .camp-enter-delay-4,
+  .camp-fade-in {
+    animation: none;
+  }
+  .camp-lift {
+    transition: none;
+  }
+  .camp-lift:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
+   13. v1.1 Brand Uplift — Sport Camp Rework
+   - Hero / TopNav / Editorial grid 升级
+   - 同样仅追加；不删/不改名既有 token
+   ======================================== */
+:root {
+  /* —— 中性更干净的浅色系（替换"脏黄"的关键） —— */
+  --color-canvas-light: #f6f4ef;   /* hero 主底色：更干净的米白 */
+  --color-canvas-mute:  #efece6;   /* hero 二级底色 */
+  --color-canvas-fog:   #e8e5de;   /* 训练营页面背景柔化层 */
+
+  /* —— 运动品牌强对比 —— */
+  --color-ink-pure: #0a0a0a;       /* HUD slate / 主 CTA */
+  --color-ink-rich: #141414;       /* dark card 表面 */
+  --color-ink-mid:  #2a2a2a;       /* dark surface 内分隔 */
+
+  /* —— "暖蓝暖绿" sport accent —— */
+  --color-sport-teal: #0ea5a0;     /* 与 stage-recover 同色（已存在的别名） */
+  --color-sport-lime: #c1f24d;     /* 体育数据高亮色（暖绿/酸橙） */
+  --color-sport-blaze: #ff6a3d;    /* 运动橙红（仅 risk / streak peak 用） */
+
+  /* —— Sport gradients —— */
+  --gradient-hero-clean: linear-gradient(
+    180deg,
+    #f7f5f0 0%,
+    #f1eee7 100%
+  );
+  --gradient-hud-slate: linear-gradient(
+    180deg,
+    #0a0a0a 0%,
+    #161616 100%
+  );
+
+  /* —— Sport shadows —— */
+  --shadow-tile-soft: 0 8px 24px -10px rgba(20, 20, 20, 0.18);
+  --shadow-tile-hover: 0 18px 40px -12px rgba(20, 20, 20, 0.28);
+  --shadow-dark-tile: 0 24px 60px -16px rgba(0, 0, 0, 0.42);
+  --shadow-nav: 0 1px 0 rgba(20, 20, 20, 0.06),
+    0 6px 24px -12px rgba(20, 20, 20, 0.18);
+
+  /* —— Font weights（FAUX-BOLD safe 上限） —— */
+  --font-weight-bold:  700;
+  --font-weight-black: 800;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes camp-arrow-shift {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+@keyframes camp-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.15); }
+}
+@keyframes camp-marquee-slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------- 装饰巨字（系统 sans-serif，weight 800-900） ---------- */
+.camp-display-cn {
+  font-family: var(--font-cn-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  color: var(--color-text-heading);
+}
+.camp-display-en {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+/* 小 caps eyebrow（sport magazine tracked-out） */
+.camp-eyebrow-sport {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* ---------- CTA Arrow（hover 时箭头位移） ---------- */
+.camp-arrow {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.28s var(--ease-out-soft);
+}
+.camp-arrow-host:hover .camp-arrow,
+.camp-arrow-host:focus-visible .camp-arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Dark slate / HUD ---------- */
+.camp-slate {
+  background: var(--gradient-hud-slate);
+  color: var(--color-white-cloud);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-cards);
+  box-shadow: var(--shadow-dark-tile);
+}
+
+/* ---------- 玻璃 capsule pill（TopNav 用） ---------- */
+.camp-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  transition: background 0.22s var(--ease-out-soft),
+    transform 0.22s var(--ease-out-soft),
+    border-color 0.22s var(--ease-out-soft);
+  font-family: var(--font-cn-display);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+.camp-capsule:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text-heading);
+  transform: translateY(-1px);
+}
+
+.camp-capsule-active {
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+  border-color: var(--color-ink-pure);
+}
+.camp-capsule-active:hover {
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+}
+
+/* ---------- 玻璃 icon box（替代普通灰图标） ---------- */
+.camp-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-heading);
+  flex-shrink: 0;
+}
+.camp-icon-box-dark {
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.camp-icon-box-lime {
+  background: var(--color-sport-lime);
+  color: var(--color-ink-pure);
+  border-color: transparent;
+}
+
+/* ---------- 强化 reduce-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .camp-arrow,
+  .camp-capsule {
+    transition: none;
+  }
+  .camp-capsule:hover,
+  .camp-arrow-host:hover .camp-arrow {
+    transform: none;
+  }
+}
+
+/* ========================================
+   14. v1.1 Brand Uplift — Nike-grade Hero Pass 2
+   - 用户反馈："脏黄" / 像康养馆 / 不够运动品牌
+   - 解决：彻底冷白页面底 + 深 slate 巨字 hero + lime accent
+   - 仅追加；不修改既有 token；新加变量带 --camp- 前缀
+   ======================================== */
+:root {
+  /* —— 用户端干净冷白底（替换 sand 脏黄；只在 UserLayout 应用） —— */
+  --camp-page-bg: #f2f1ee;            /* 用户端页面冷白底 */
+  --camp-page-bg-fog: #ebe9e3;        /* 二级雾化层 */
+  --camp-surface: #ffffff;            /* 纯白卡 */
+  --camp-surface-soft: #f8f7f3;       /* 微暖白：仅用于 inset / divider */
+
+  /* —— Pure ink 深色 hero / dark tile —— */
+  --camp-ink-base: #0a0a0a;
+  --camp-ink-elevated: #161616;
+  --camp-ink-line: rgba(255, 255, 255, 0.08);
+  --camp-ink-line-strong: rgba(255, 255, 255, 0.16);
+
+  /* —— Nike 风暗 slate Hero 渐变（带极轻冷光） —— */
+  --camp-hero-dark: linear-gradient(
+    135deg,
+    #0a0a0a 0%,
+    #131316 48%,
+    #1a1c20 100%
+  );
+  /* 微微的冷蓝 spotlight 用于 hero 装饰，不抢主色 */
+  --camp-hero-spot: radial-gradient(
+    700px 460px at 88% 28%,
+    rgba(14, 165, 160, 0.14),
+    transparent 70%
+  );
+
+  /* —— Mega 装饰字 letter-spacing —— */
+  --camp-mega-tracking: -0.05em;
+
+  /* —— 训练营 lime 强 accent 阴影 —— */
+  --camp-lime-glow: 0 0 32px rgba(193, 242, 77, 0.55),
+                    0 0 8px rgba(193, 242, 77, 0.95);
+}
+
+/* ---------- Keyframes Pass 2 ---------- */
+@keyframes camp-marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes camp-fade-up-strong {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+@keyframes camp-letter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 60%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes camp-line-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* ---------- Massive display type ---------- */
+.camp-mega-cn {
+  font-family: var(--font-cn-display);
+  font-weight: 800;
+  letter-spacing: var(--camp-mega-tracking);
+  line-height: 0.96;
+}
+.camp-mega-en {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+.camp-mega-num {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hero entrance: stagger fade-up ---------- */
+.camp-rise {
+  opacity: 0;
+  animation: camp-fade-up-strong 0.72s var(--ease-out-soft) forwards;
+}
+.camp-rise-d1 { animation-delay: 0.08s; }
+.camp-rise-d2 { animation-delay: 0.18s; }
+.camp-rise-d3 { animation-delay: 0.30s; }
+.camp-rise-d4 { animation-delay: 0.46s; }
+.camp-rise-d5 { animation-delay: 0.64s; }
+.camp-rise-d6 { animation-delay: 0.84s; }
+
+/* ---------- Vertical lime accent (像 Nike 那条 lime 竖条) ---------- */
+.camp-lime-bar {
+  position: relative;
+  width: 4px;
+  background: var(--color-sport-lime);
+  border-radius: 4px;
+  box-shadow: var(--camp-lime-glow);
+  transform-origin: top;
+  animation: camp-line-grow 0.6s var(--ease-out-soft) 0.4s both;
+}
+
+/* ---------- Sport marquee strip ---------- */
+.camp-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg, transparent, #000 8%, #000 92%, transparent
+  );
+          mask-image: linear-gradient(
+    90deg, transparent, #000 8%, #000 92%, transparent
+  );
+  user-select: none;
+}
+.camp-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 56px;
+  white-space: nowrap;
+  animation: camp-marquee-x 32s linear infinite;
+  will-change: transform;
+}
+.camp-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 56px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 4vw, 56px);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--color-text-heading);
+}
+.camp-marquee-item-ghost {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-text-heading);
+}
+.camp-marquee-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-sport-lime);
+  flex-shrink: 0;
+}
+
+/* ---------- Strong CTA (Nike-style) ---------- */
+.camp-cta-strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 28px;
+  border-radius: 999px;
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+  font-family: var(--font-cn-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  min-height: 56px;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.26s var(--ease-out-soft),
+    box-shadow 0.26s var(--ease-out-soft),
+    background 0.26s var(--ease-out-soft);
+  position: relative;
+  overflow: hidden;
+}
+.camp-cta-strong:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.7);
+}
+.camp-cta-strong:active { transform: translateY(0); }
+
+.camp-cta-strong-light {
+  background: var(--color-white-cloud);
+  color: var(--color-ink-pure);
+  box-shadow: 0 8px 24px -10px rgba(20, 20, 20, 0.18);
+}
+.camp-cta-strong-light:hover {
+  box-shadow: 0 16px 36px -14px rgba(20, 20, 20, 0.28);
+}
+
+.camp-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-cn-display);
+  font-size: 15px;
+  font-weight: 600;
+  border: 1.5px solid currentColor;
+  cursor: pointer;
+  min-height: 56px;
+  opacity: 0.92;
+  transition: opacity 0.22s var(--ease-out-soft),
+    transform 0.22s var(--ease-out-soft),
+    background 0.22s var(--ease-out-soft);
+}
+.camp-cta-ghost:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Reduce motion guards ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .camp-rise,
+  .camp-rise-d1, .camp-rise-d2, .camp-rise-d3,
+  .camp-rise-d4, .camp-rise-d5, .camp-rise-d6,
+  .camp-lime-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .camp-marquee-track {
+    animation: none !important;
+  }
+  .camp-cta-strong,
+  .camp-cta-strong:hover,
+  .camp-cta-ghost,
+  .camp-cta-ghost:hover {
+    transform: none !important;
+  }
+}
+
+/* ========================================
+   15. Phase 2 — User Functional Pages
+   - 仅追加；不删除/重命名 §1–§14 的任何 token / class
+   - 用于 Checkin / Assessment / LogsList / LogNew / LogDetail / Profile
+   - 与 Dashboard 视觉系统统一：黑 + 冷白 + 荧光绿 + 大字
+   ======================================== */
+
+/* ---------- page wrap & header ---------- */
+.brand-page {
+  width: 100%;
+  position: relative;
+}
+
+.brand-page-head {
+  margin-bottom: clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.brand-page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.brand-page-eyebrow-bar {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-ink-pure);
+  flex-shrink: 0;
+}
+.brand-page-eyebrow-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-sport-lime);
+  box-shadow: 0 0 8px var(--color-sport-lime);
+  animation: camp-glow 2s ease-in-out infinite;
+}
+
+.brand-page-title {
+  font-family: var(--font-cn-display);
+  font-weight: 800;
+  font-size: clamp(36px, 5.6vw, 68px);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--color-ink-pure);
+  margin: 0;
+}
+.brand-page-title-accent {
+  position: relative;
+  display: inline-block;
+  color: var(--color-ink-pure);
+  padding: 0 0.12em;
+  background: var(--color-sport-lime);
+  border-radius: 4px;
+  transform: skewX(-6deg);
+  box-shadow: 0 0 18px rgba(193, 242, 77, 0.35);
+}
+
+.brand-page-sub {
+  font-family: var(--font-cn-display);
+  font-size: clamp(14px, 1.2vw, 16px);
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  max-width: 560px;
+  margin: 8px 0 0;
+}
+
+.brand-page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-cn-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 8px 12px;
+  margin: 0 0 16px -12px;
+  border-radius: 999px;
+  transition: background 0.22s var(--ease-out-soft),
+    color 0.22s var(--ease-out-soft);
+}
+.brand-page-back:hover {
+  background: rgba(20, 20, 20, 0.05);
+  color: var(--color-ink-pure);
+}
+
+/* ---------- section eyebrow (within page) ---------- */
+.brand-section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+.brand-section-title {
+  font-family: var(--font-cn-display);
+  font-weight: 700;
+  font-size: clamp(18px, 2vw, 22px);
+  letter-spacing: -0.015em;
+  color: var(--color-ink-pure);
+  margin: 0;
+}
+
+/* ---------- card surfaces ---------- */
+.brand-card {
+  background: var(--camp-surface, #ffffff);
+  border: 1px solid rgba(20, 20, 20, 0.05);
+  border-radius: 20px;
+  padding: clamp(18px, 2.4vw, 28px);
+  box-shadow: var(--shadow-tile-soft);
+}
+.brand-card-lg { padding: clamp(24px, 3.2vw, 36px); }
+.brand-card-sm { padding: 14px 16px; border-radius: 16px; }
+
+.brand-card-dark {
+  position: relative;
+  background: var(--camp-hero-dark);
+  color: var(--color-white-cloud);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: clamp(20px, 2.6vw, 28px);
+  box-shadow: var(--shadow-dark-tile);
+  overflow: hidden;
+}
+
+.brand-card-glass {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+          backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  padding: clamp(18px, 2.4vw, 26px);
+  box-shadow: 0 12px 30px -14px rgba(20, 20, 20, 0.2);
+}
+
+.brand-card-hover {
+  transition: transform 0.24s var(--ease-out-soft),
+    border-color 0.24s var(--ease-out-soft),
+    box-shadow 0.24s var(--ease-out-soft);
+}
+.brand-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(20, 20, 20, 0.14);
+  box-shadow: var(--shadow-tile-hover);
+}
+
+/* ---------- form field (与既有 .form-input 并行，仅 brand 页面用) ---------- */
+.brand-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: clamp(18px, 2.2vw, 24px);
+}
+
+.brand-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-cn-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-pure);
+  letter-spacing: -0.005em;
+}
+.brand-field-label-en {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+.brand-field-required {
+  color: var(--color-sport-blaze, #ff6a3d);
+  font-weight: 700;
+}
+
+.brand-field-input,
+.brand-field-textarea {
+  font-family: var(--font-cn-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink-pure);
+  background: var(--camp-surface, #ffffff);
+  border: 1.5px solid rgba(20, 20, 20, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.22s var(--ease-out-soft),
+    box-shadow 0.22s var(--ease-out-soft),
+    background 0.22s var(--ease-out-soft);
+  width: 100%;
+}
+.brand-field-input::placeholder,
+.brand-field-textarea::placeholder {
+  color: var(--color-text-placeholder);
+  font-weight: 400;
+}
+.brand-field-input:hover,
+.brand-field-textarea:hover {
+  border-color: rgba(20, 20, 20, 0.18);
+}
+.brand-field-input:focus,
+.brand-field-textarea:focus {
+  border-color: var(--color-ink-pure);
+  box-shadow: 0 0 0 3px rgba(193, 242, 77, 0.45),
+    0 0 12px rgba(193, 242, 77, 0.25);
+}
+.brand-field-textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.brand-field-hint {
+  font-family: var(--font-cn-display);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+.brand-field-hint-warn {
+  color: var(--color-stage-protect, #d97706);
+}
+
+/* ---------- chip pill row (brand variant; 不动 ChipRadioGroup 本身) ---------- */
+.brand-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.04);
+  color: var(--color-text-secondary);
+  border: 1.5px solid transparent;
+  font-family: var(--font-cn-display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.22s var(--ease-out-soft),
+    border-color 0.22s var(--ease-out-soft),
+    color 0.22s var(--ease-out-soft),
+    transform 0.22s var(--ease-out-soft);
+}
+.brand-chip:hover {
+  background: rgba(20, 20, 20, 0.08);
+  color: var(--color-ink-pure);
+  transform: translateY(-1px);
+}
+.brand-chip-active {
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+  border-color: var(--color-ink-pure);
+  position: relative;
+}
+.brand-chip-active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-sport-lime);
+  box-shadow: 0 0 6px rgba(193, 242, 77, 0.7);
+}
+.brand-chip-active:hover {
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+}
+
+/* ---------- stepper (3 steps) ---------- */
+.brand-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: clamp(20px, 2.6vw, 28px);
+}
+.brand-stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+.brand-stepper-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.06);
+  color: var(--color-text-muted);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.24s var(--ease-out-soft),
+    color 0.24s var(--ease-out-soft);
+}
+.brand-stepper-item.is-current .brand-stepper-dot {
+  background: var(--color-ink-pure);
+  color: var(--color-sport-lime);
+  box-shadow: 0 0 0 3px rgba(193, 242, 77, 0.4);
+}
+.brand-stepper-item.is-done .brand-stepper-dot {
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+}
+.brand-stepper-label {
+  font-family: var(--font-cn-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-stepper-item.is-current .brand-stepper-label,
+.brand-stepper-item.is-done .brand-stepper-label {
+  color: var(--color-ink-pure);
+}
+.brand-stepper-line {
+  flex-shrink: 0;
+  width: 18px;
+  height: 2px;
+  margin: 0 8px;
+  background: rgba(20, 20, 20, 0.1);
+  border-radius: 2px;
+}
+.brand-stepper-line.is-done {
+  background: var(--color-ink-pure);
+}
+
+/* ---------- stat row (单元数据) ---------- */
+.brand-stat-row {
+  display: grid;
+  grid-template-columns: repeat(var(--brand-stat-cols, 3), 1fr);
+  gap: 0;
+}
+.brand-stat-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 18px;
+}
+.brand-stat-cell + .brand-stat-cell::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background: rgba(20, 20, 20, 0.08);
+}
+.brand-stat-cell-dark + .brand-stat-cell-dark::before {
+  background: rgba(255, 255, 255, 0.08);
+}
+.brand-stat-key {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.brand-stat-cell-dark .brand-stat-key { color: rgba(255, 255, 255, 0.45); }
+.brand-stat-num {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--color-ink-pure);
+  font-variant-numeric: tabular-nums;
+}
+.brand-stat-cell-dark .brand-stat-num { color: var(--color-white-cloud); }
+.brand-stat-num-accent { color: var(--color-sport-lime) !important; }
+.brand-stat-unit {
+  font-family: var(--font-cn-display);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-left: 4px;
+}
+.brand-stat-cell-dark .brand-stat-unit { color: rgba(255, 255, 255, 0.45); }
+
+/* ---------- pain panel (取代 PainSlider 内部样式时配合 :deep() 覆盖) ---------- */
+.brand-pain-panel {
+  padding: 16px 0 4px;
+}
+.brand-pain-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand-pain-bignum {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--color-ink-pure);
+  font-variant-numeric: tabular-nums;
+}
+.brand-pain-bignum-unit {
+  font-family: var(--font-cn-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-left: 6px;
+}
+.brand-pain-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-cn-display);
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(20, 20, 20, 0.04);
+  color: var(--color-text-muted);
+}
+.brand-pain-state-mild { background: rgba(14,165,160,0.1); color: var(--color-sport-teal); }
+.brand-pain-state-warn { background: rgba(255,106,61,0.1); color: var(--color-sport-blaze); }
+.brand-pain-state-high { background: rgba(255,106,61,0.2); color: var(--color-sport-blaze); }
+
+/* 视频上传区 — 训练记录素材区视觉 */
+.brand-media-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(20, 20, 20, 0.025);
+  border: 1.5px dashed rgba(20, 20, 20, 0.16);
+  transition: border-color 0.22s var(--ease-out-soft),
+    background 0.22s var(--ease-out-soft);
+}
+.brand-media-zone:hover {
+  border-color: var(--color-ink-pure);
+  background: rgba(20, 20, 20, 0.04);
+}
+.brand-media-zone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-media-zone-title {
+  font-family: var(--font-cn-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink-pure);
+}
+.brand-media-zone-hint {
+  font-family: var(--font-cn-display);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+.brand-media-zone-skip {
+  margin-left: auto;
+  font-family: var(--font-cn-display);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+/* ---------- risk panel (取代 RiskAlert 单调样式时配合 :deep() 覆盖) ---------- */
+.brand-risk-panel {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(20, 20, 20, 0.04);
+  border: 1px solid rgba(20, 20, 20, 0.06);
+  align-items: flex-start;
+  font-family: var(--font-cn-display);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-primary);
+}
+.brand-risk-panel-mark {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  flex-shrink: 0;
+  padding-right: 12px;
+  border-right: 1px solid rgba(20, 20, 20, 0.1);
+}
+.brand-risk-panel-warn {
+  background: rgba(255, 106, 61, 0.08);
+  border-color: rgba(255, 106, 61, 0.2);
+  color: var(--color-ink-rich);
+}
+.brand-risk-panel-warn .brand-risk-panel-mark {
+  color: var(--color-sport-blaze);
+  border-right-color: rgba(255, 106, 61, 0.25);
+}
+.brand-risk-panel-high {
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+  border-color: var(--color-ink-pure);
+}
+.brand-risk-panel-high .brand-risk-panel-mark {
+  color: var(--color-sport-lime);
+  border-right-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- chip status (小型状态标签) ---------- */
+.brand-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: rgba(20, 20, 20, 0.04);
+  color: var(--color-ink-pure);
+}
+.brand-status-chip-lime {
+  background: var(--color-sport-lime);
+  color: var(--color-ink-pure);
+}
+.brand-status-chip-dark {
+  background: var(--color-ink-pure);
+  color: var(--color-white-cloud);
+}
+.brand-status-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- brand empty state ---------- */
+.brand-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: clamp(40px, 6vw, 64px) 24px;
+  background: var(--camp-surface, #ffffff);
+  border: 1px solid rgba(20, 20, 20, 0.05);
+  border-radius: 24px;
+}
+.brand-empty-num {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(20, 20, 20, 0.12);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.brand-empty-title {
+  font-family: var(--font-cn-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-ink-pure);
+}
+.brand-empty-desc {
+  font-family: var(--font-cn-display);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  max-width: 320px;
+}
+.brand-empty-cta {
+  margin-top: 20px;
+}
+
+/* ---------- form actions row ---------- */
+.brand-form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(20px, 2.6vw, 28px);
+}
+.brand-form-actions-end {
+  justify-content: flex-end;
+}
+
+/* ---------- brand-grid 2 / 3 col responsive ---------- */
+.brand-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.brand-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  .brand-grid-3 { grid-template-columns: 1fr 1fr; }
+  .brand-grid-2 { grid-template-columns: 1fr; }
+  .brand-stat-row {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .brand-stat-cell {
+    padding: 10px 12px;
+  }
+  .brand-stat-cell:nth-child(n+3) {
+    border-top: 1px solid rgba(20, 20, 20, 0.06);
+  }
+  .brand-stat-cell-dark:nth-child(n+3) {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ---------- Phase 2 reduce-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .brand-chip,
+  .brand-page-back,
+  .brand-card-hover,
+  .brand-field-input,
+  .brand-field-textarea,
+  .brand-page-eyebrow-dot {
+    transition: none !important;
+    animation: none !important;
+  }
+  .brand-chip:hover,
+  .brand-card-hover:hover {
+    transform: none !important;
+  }
+}
+
+/* Coach feedback unread badge (shared) */
+.service-title-with-badge {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.coach-feedback-unread-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.88);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  border: none;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.22);
+  pointer-events: none;
+}
+
+.coach-feedback-unread-badge--chip {
+  position: absolute;
+  top: -7px;
+  right: -2px;
+  z-index: 2;
+}
+
+.coach-feedback-unread-badge--title {
+  position: absolute;
+  top: -8px;
+  right: -20px;
+  z-index: 1;
+}
